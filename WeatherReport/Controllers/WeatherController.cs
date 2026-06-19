@@ -44,6 +44,17 @@ public class WeatherController : ControllerBase
     public async Task<IActionResult> GetWeatherByZipCode(
         string zipCode)
     {
+        if (string.IsNullOrWhiteSpace(zipCode))
+        {
+            return BadRequest("Zip code is required.");
+        }
+
+        var zipPattern = @"^\d{5}(-\d{4})?$";
+        if (!System.Text.RegularExpressions.Regex.IsMatch(zipCode, zipPattern))
+        {
+            return BadRequest("Invalid zip code.");
+        }
+
         var result =
             await _provider.GetWeatherByZipCodeAsync(zipCode);
 
